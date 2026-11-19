@@ -40,6 +40,12 @@ plug "$XDG_CONFIG_HOME/zsh/colored-man-pages.plugin.zsh"
 autoload -Uz compinit
 compinit
 
+# carapace
+autoload -U compinit && compinit
+export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense' # optional
+zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
+source <(carapace _carapace)
+
 # Starship config
 export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship.toml"
 
@@ -50,6 +56,6 @@ z() {
     zathura "$@" &
 }
 
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+# THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
