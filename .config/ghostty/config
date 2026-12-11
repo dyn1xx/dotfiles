@@ -50,4 +50,4 @@ background-opacity = 1.0
 mouse-hide-while-typing = true
 
 # --- Shaders ---
-custom-shader = shaders/cursor_sweep.glsl
+custom-shader = shaders/cursor_warp.glsl
